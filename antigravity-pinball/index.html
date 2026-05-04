@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カオス・ブロック崩し - 無重力ピンボール</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Matter.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui">
+            <div class="header-left">
+                <h1>カオス・ブロック崩し</h1>
+                <p class="subtitle">重力は気まぐれ。マウスでパドルを動かし、ボールを落とさないように！</p>
+            </div>
+            <div class="header-right">
+                <div class="status-panel">
+                    <div class="score-box">SCORE: <span id="score">0</span></div>
+                    <div class="gravity-box" id="gravity-indicator">GRAVITY: ⬇️</div>
+                </div>
+                <a href="../index.html" class="back-button">Back to Portfolio</a>
+            </div>
+        </div>
+        
+        <!-- ゲームクリア/オーバー画面 -->
+        <div id="overlay" class="hidden">
+            <h2 id="overlay-title">Game Over</h2>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Try Again</button>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

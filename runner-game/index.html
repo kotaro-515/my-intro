@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Runner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js の読み込み -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- 3D描画用のコンテナ -->
+    <div id="game-container"></div>
+    
+    <div id="ui-container">
+        <!-- スタート画面 -->
+        <div id="start-screen">
+            <h1 class="game-title">Cyber Runner</h1>
+            
+            <div class="avatar-customization">
+                <h2>アバター作成</h2>
+                <div class="part-selector">
+                    <span>頭</span>
+                    <button onclick="changePart('head', -1)">◀</button>
+                    <span id="head-display" class="part-num">1</span>
+                    <button onclick="changePart('head', 1)">▶</button>
+                </div>
+                <div class="part-selector">
+                    <span>体</span>
+                    <button onclick="changePart('body', -1)">◀</button>
+                    <span id="body-display" class="part-num">1</span>
+                    <button onclick="changePart('body', 1)">▶</button>
+                </div>
+                <div class="part-selector">
+                    <span>足</span>
+                    <button onclick="changePart('legs', -1)">◀</button>
+                    <span id="legs-display" class="part-num">1</span>
+                    <button onclick="changePart('legs', 1)">▶</button>
+                </div>
+            </div>
+
+            <button id="start-btn" onclick="startGame()">スタート</button>
+            
+            <div class="access-counter">
+                <p>総アクセス数</p>
+                <!-- URLアクセス延べ数を表示するカウンター -->
+                <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fsince-cyber-runner-game.local&count_bg=%23FF007F&title_bg=%2314141E&icon=&icon_color=%23E7E7E7&title=HITS&edge_flat=true" alt="hits"/>
+            </div>
+        </div>
+        
+        <!-- ゲーム中UI -->
+        <div id="game-ui" style="display:none;">
+            <div id="score-display">距離: 0m</div>
+            <div id="status-display"></div>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div id="game-over-screen" style="display:none;">
+            <h1>GAME OVER</h1>
+            <p>走行距離: <span id="final-score">0</span>m</p>
+            <h2 id="final-rank"></h2>
+            <div id="leaderboard"></div>
+            <button onclick="resetGame()" class="retry-btn">もう一度プレイ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

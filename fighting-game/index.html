@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- PeerJS for online multiplayer -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">STREET<br>FIGHTERS<br><span class="subtitle">ONLINE</span></h1>
+            <button id="start-btn" class="btn primary-btn">START</button>
+        </div>
+
+        <!-- Mode Select Screen -->
+        <div id="mode-select-screen" class="screen">
+            <h2>モード選択</h2>
+            <div class="button-group">
+                <button id="cpu-mode-btn" class="btn">CPU対戦</button>
+                <button id="online-mode-btn" class="btn">オンライン対戦</button>
+            </div>
+        </div>
+
+        <!-- CPU Level Screen -->
+        <div id="cpu-level-screen" class="screen">
+            <h2>CPUレベル選択</h2>
+            <div class="level-selector">
+                <label for="cpu-level">レベル (1〜10): </label>
+                <input type="number" id="cpu-level" min="1" max="10" value="5">
+            </div>
+            <button id="cpu-level-next-btn" class="btn primary-btn">次へ</button>
+        </div>
+
+        <!-- Online Mode Select Screen -->
+        <div id="online-mode-select-screen" class="screen">
+            <h2>オンライン対戦</h2>
+            <div class="button-group">
+                <button id="create-room-btn" class="btn">ルームIDを作成</button>
+                <button id="join-room-btn" class="btn">ルームIDを入力</button>
+            </div>
+        </div>
+
+        <!-- Room Create Screen -->
+        <div id="room-create-screen" class="screen">
+            <h2>ルーム作成</h2>
+            <div class="room-info">
+                <p>あなたのルームID</p>
+                <div id="created-room-id" class="id-display">------</div>
+                <p class="waiting-text">対戦相手を待っています...</p>
+            </div>
+        </div>
+
+        <!-- Room Join Screen -->
+        <div id="room-join-screen" class="screen">
+            <h2>ルーム入室</h2>
+            <div class="room-input-container">
+                <input type="text" id="join-room-id" placeholder="6桁のIDを入力" maxlength="6">
+            </div>
+            <button id="join-room-submit-btn" class="btn primary-btn">入室</button>
+            <p id="join-error" class="error-text"></p>
+        </div>
+
+        <!-- Character Select Screen -->
+        <div id="char-select-screen" class="screen">
+            <h2>キャラクター選択</h2>
+            <div class="players-display">
+                <div class="player-box" id="p1-select-box">
+                    <h3>YOU</h3>
+                    <div class="char-portrait p1-portrait"></div>
+                    <p class="char-name p1-name">選択中...</p>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="player-box" id="p2-select-box">
+                    <h3 id="p2-select-title">OPPONENT</h3>
+                    <div class="char-portrait p2-portrait"></div>
+                    <p class="char-name p2-name">選択中...</p>
+                </div>
+            </div>
+            <div class="char-grid" id="char-grid">
+                <!-- Character options injected via JS -->
+            </div>
+            <button id="char-select-done-btn" class="btn primary-btn" disabled>決定</button>
+        </div>
+
+        <!-- Ready Screen -->
+        <div id="ready-screen" class="screen">
+            <h2>準備確認</h2>
+            <div class="ready-status-container">
+                <div class="player-ready-box" id="p1-ready-box">
+                    <h3>YOU</h3>
+                    <button id="p1-ready-btn" class="btn ready-btn">準備中</button>
+                </div>
+                <div class="player-ready-box" id="p2-ready-box">
+                    <h3 id="p2-ready-title">OPPONENT</h3>
+                    <div id="p2-ready-status" class="status-badge">準備中</div>
+                </div>
+            </div>
+            <div id="start-match-instruction" class="hidden">
+                <p class="blink">スペースキーを押して対戦開始！</p>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="hud">
+                <div class="hp-bar-container p1">
+                    <div class="player-name" id="game-p1-name">YOU</div>
+                    <div class="hp-bar-bg">
+                        <div class="hp-bar-fill" id="p1-hp-fill"></div>
+                    </div>
+                </div>
+                <div class="timer" id="game-timer">99</div>
+                <div class="hp-bar-container p2">
+                    <div class="player-name" id="game-p2-name">OPPONENT</div>
+                    <div class="hp-bar-bg">
+                        <div class="hp-bar-fill" id="p2-hp-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <canvas id="game-canvas" width="800" height="450"></canvas>
+            <div id="match-message" class="hidden">FIGHT!</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スクショからカレンダー登録</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>カレンダー登録くん</h1>
+        
+        <div class="box">
+            <label>APIキー</label>
+            <input type="password" id="apiKey" placeholder="Gemini API Key">
+        </div>
+
+        <div class="box">
+            <label>画像を選択 (チラシ等)</label>
+            <input type="file" id="fileInput" accept="image/*">
+            <img id="imagePreview" style="display:none;">
+        </div>
+
+        <div id="loading" style="display:none;">抽出中...お待ちください</div>
+
+        <div id="result" style="display:none;" class="box">
+            <label>タイトル</label>
+            <input type="text" id="resTitle">
+            
+            <label>開始日時</label>
+            <input type="datetime-local" id="resStart">
+            
+            <label>終了日時</label>
+            <input type="datetime-local" id="resEnd">
+            
+            <label>場所</label>
+            <input type="text" id="resLocation">
+            
+            <label>メモ</label>
+            <textarea id="resDescription" rows="3"></textarea>
+            
+            <button id="addBtn">Googleカレンダーに登録</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
